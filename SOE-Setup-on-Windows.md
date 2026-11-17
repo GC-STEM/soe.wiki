@@ -15,13 +15,35 @@ If you have installed the SOE on another computer or are comfortable installing 
 
 ## Meet system requirements
 
-The STEM Standard Operating Environment (SOE) and most individual Course Computing Environments (CCEs) are compatible with supported versions of Windows client not operating in S mode.
+The STEM Standard Operating Environment (SOE) and most Course Computing Environments (CCEs) support modern Windows desktop releases, provided the device permits installation of the required software. Devices running **Windows in S mode** or managed by an organization may have restrictions that prevent installation.
 
-| ✔ | **Field** | **Minimum** | **Recommended** | **Notes** |
-|   | Product   | Windows 10  | Windows 11 | |
-|   | Edition   | Home        | Pro        | **not in S mode**|
-|   | Version   | 1809        | Latest     | |
-|   | OS build  | 17763       | Latest     | |
+If you know your device meets the minimum system requirements, you can skip this step and proceed to [Prepare for SOE](#prepare-for-soe). Otherwise, review the table below to ensure your device is compatible with the STEM Standard Operating Environment (SOE).
+
+### Check Windows info
+
+**Procedure**:
+
+1. Press **Windows** (⊞) + **R** to open the **Run** dialog.
+2. Type `ms-settings:about` and press **Enter**.
+3. Scroll down to **Windows info** and compare against the table below.
+
+| ✔ | **Field** | **Minimum** | **Recommended** |
+| -- | --- | --- | --- |
+| ☐ | **Product** | Windows 10 | Windows 11 |
+| ☐ | **Edition** | Any not in S mode | Pro |
+| ☐ | **Version** | 2004 | Latest available |
+| ☐ | **OS build** | 19041 | Latest available |
+
+| ✔ | **Field** | **Windows 10 (min)** | **Windows 11 (min)** | **Recommended** |
+| -- | --- | --- | --- |
+| ☐ | **Edition** | Windows 10 Home | Windows 11 Home | Windows 11 Pro |
+| ☐ | **Version** | 2004 | 21H2 | Latest supported |
+| ☐ | **OS build** | 19041 | 22000 | Latest available |
+
+> [!WARNING]
+> Older Windows versions may still run the SOE or CCE even after reaching their End of updates date. However, versions that no longer receive security updates may expose your device and personal information to security risks.
+>
+> We strongly recommend using a Windows version that is still receiving updates. Check Microsoft's [Supported versions of Windows client](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client) under **General Availability Channel** column to determine whether your Windows version is still supported.
 
 ### Check for Windows S Mode
 
@@ -65,16 +87,6 @@ Some software required by the STEM Standard Operating Environment (SOE) and indi
 
 If administrator approval is unavailable, **alternative remote computing options may be available**. Check your [Brightspace](https://learn.snhu.edu) course for university-provided virtual desktops, such as Codio. The SOE and many CCEs may also be available through third-party cloud computing services, subject to availability and usage limits. [Learn more](Remote-Computing-Options.md).
 
-### Check Windows info
-
-## Prepare for SOE
-
-This section provides instructions for preparing your Windows system for the STEM Standard Operating Environment (SOE).
-
-### Update Windows
-
-### Create a restore point
-
 ### Check for WinGet
 
 **WinGet** is the command-line interface (CLI) for the Windows Package Manager service. WinGet simplifies application management by allowing users to discover, install, upgrade, and configure software efficiently.
@@ -93,20 +105,46 @@ This step installs the **Microsoft App Installer** and the **Windows Package Man
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"; if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Start-Process "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1"; Read-Host "In Microsoft Store, click Get button to install App Installer. When finished, return here and press Enter" | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }; if (Get-Command winget -ErrorAction SilentlyContinue) { winget --version; if ($LASTEXITCODE -eq 0) { winget source update --name winget } } else { Write-Warning "WinGet is unavailable. Verify that App Installer finished installing." }
 ```
 
-### Install Windows Terminal
+## Prepare for SOE
 
-**Windows Terminal** holds command-line sessions in tabs, much like a browser holds web pages in tabs. It lets you keep separate PowerShell sessions open for different projects. This step installs or updates Windows Terminal so it is available for later coursework. [Learn more](https://learn.microsoft.com/windows/terminal/).
+This section provides instructions for preparing your Windows system for the STEM Standard Operating Environment (SOE). Follow the steps in order to ensure your system is ready for a smooth installation.
 
-**Windows Terminal** is an application that provides a window for entering text commands. **Windows PowerShell** is the default shell on Windows. A **shell** is a program that reads and runs text commands. Working this way is called using the **command line**. [Learn more](https://learn.microsoft.com/windows/terminal/).
+### Update Windows
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+We recommend updating Windows before installing the STEM Standard Operating Environment (SOE) or your Course Computing Environment (CCE). Windows updates can improve security, compatibility, and reliability.
 
-<!-- ci:command-test id=install-windows-terminal fixture=empty-repos expect=repo -->
-```shell
-winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source-agreements --accept-package-agreements
-```
+1. Save your work, connect to the internet, and plug in your device if it is a laptop.
+2. Press **Windows + R** to open Run.
+3. Type `ms-settings:windowsupdate` and press **Enter**.
+4. Select **Check for updates**.
+5. If updates are available, select **Download & install** (if prompted).
+6. Restart your device if prompted. Repeat steps 4–6 until no additional updates are available.
 
-**Expected Output**. WinGet identifies Windows Terminal and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
+You can check your Windows version by opening Run again, entering `ms-settings:about`, and locating **Windows specifications**.
+
+> [!NOTE]
+> Updating to a newer Windows release is recommended but not required to attempt SOE installation. If your device cannot install a newer release, you may continue with the SOE installation, provided it meets the minimum requirements.
+
+### Create a restore point
+
+We recommend creating a Windows restore point before installing the STEM Standard Operating Environment (SOE). A restore point lets you undo certain system changes if something goes wrong during installation.
+
+1. Press **Windows + R** to open Run.
+2. Type `systempropertiesprotection.exe` and press **Enter**.
+3. Under **Protection Settings**, select your Windows drive (usually **C:**).
+4. Check its **Protection** status:
+   - **On:** Continue to step 5.
+   - **Off:** Select **Configure**, choose **Turn on system protection**, and select **Apply**, then **OK**.
+5. Select **Create**.
+6. Enter `Before SOE Installation` as the description.
+7. Select **Create** and wait for Windows to confirm that the restore point was created successfully.
+8. Select **Close**, then **OK**.
+
+> [!NOTE]
+>
+> - You may need administrator approval to enable System Protection or create a restore point.
+> - A restore point is not a backup of your personal files. Back up important files separately.
+> - If your device does not allow you to create a restore point, you may still attempt SOE installation.
 
 ## Install SOE
 
@@ -141,6 +179,19 @@ winget source update
 
 > [!TIP]
 > Manually type short commands. Doing so reinforces command syntax and helps you remember them. In addition, it is often faster to type them than to copy and paste.
+
+### Install Windows Terminal
+
+**Windows Terminal** holds command-line sessions in tabs, much like a browser holds web pages in tabs. It lets you keep separate PowerShell sessions open for different projects. This step installs or updates Windows Terminal so it is available for later coursework. [Learn more](https://learn.microsoft.com/windows/terminal/).
+
+**Procedure**. Copy the command block into the terminal and press **Enter**.
+
+<!-- ci:command-test id=install-windows-terminal fixture=empty-repos expect=repo -->
+```shell
+winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source-agreements --accept-package-agreements
+```
+
+**Expected Output**. WinGet identifies Windows Terminal and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
 ### Install Git for Windows
 
