@@ -1,20 +1,28 @@
 <!-- markdownlint-disable-file MD041 -->
 
-## About GitHub for STEM
-
 [**GitHub**](https://github.com/) is a platform for storing, managing, and sharing code. You can use a personal GitHub account throughout your degree program to complete technical coursework, build a portfolio of projects, and demonstrate your technical skills to prospective employers.
 
-Start at the setup step that best describes your situation:
+To set up your GitHub account for STEM coursework, start at the step that best describes your situation:
 
-1. I don't have a GitHub account. [**Create a new GitHub account**](#create-a-new-github-account).
+1. I don't have a personal GitHub account. [**Create a new GitHub account**](#create-a-new-github-account).
 
-2. I already have a GitHub account, but haven't set it for up for STEM coursework yet. [**Configure your GitHub account**](#configure-your-github-account).
+2. I already have a personal GitHub account, but haven't set it for up for STEM coursework yet. [**Configure your GitHub account**](#configure-your-github-account).
 
-3. I already set up my GitHub account for STEM coursework. [**Verify your GitHub account**](#verify-your-github-account).
+3. I already set up my personal GitHub account for STEM coursework. [**Verify your GitHub account**](#verify-your-github-account).
+
+## Table of Contents <!-- omit from toc -->
+
+- [Create a new GitHub account](#create-a-new-github-account)
+- [Configure your GitHub account](#configure-your-github-account)
+- [Verify your GitHub account](#verify-your-github-account)
+- [Apply for GitHub Education benefits (optional)](#apply-for-github-education-benefits-optional)
+- [Customize your GitHub profile (optional)](#customize-your-github-profile-optional)
+- [Learn more about GitHub (optional)](#learn-more-about-github-optional)
+- [Select a Professional GitHub Username](#select-a-professional-github-username)
 
 ## Create a new GitHub account
 
-Follow the directions below to create a new GitHub account. If you already have a free GitHub account, skip to [Configure your GitHub account](#configure-your-github-account). GitHub [*Terms of Service*](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#b-account-terms) allows only one free account per person.
+If you already have a free GitHub account, skip to [Configure your GitHub account](#configure-your-github-account). GitHub [*Terms of Service*](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#b-account-terms) allows only one free account per person.
 
 Otherwise, follow the instructions below.
 
@@ -41,7 +49,7 @@ Otherwise, follow the instructions below.
 
 2. Sign in to GitHub, if prompted.
 
-3. In the **Add email address** field, enter your `...@snhu.edu` address and click **Add**.
+3. In the **Add email address** field, enter your `@snhu.edu` address and click **Add**.
    - *Optional*. Add other personal email addresses as backups, if desired.
 
    ![GitHub Email settings page](./assets/github/13_github_email_add.png)
@@ -89,7 +97,7 @@ GitHub requires users who contribute code to configure [two-factor authenticatio
 
 5. Store your recovery codes in a secure location separate from the device you normally use to sign in.
 
-   *Important*. Recovery codes can help you regain access to your account if you lose access to your normal authentication method. Store them securely. Do not save your only copy on a device that could be lost or damaged.
+   *IMPORTANT*. Recovery codes can help you regain access to your account if you lose access to your normal authentication method. Store them securely. Do not save your only copy on a device that could be lost or damaged.
 
 6. **Recommended**. Add a passkey if your device and browser support one.
 
@@ -98,17 +106,15 @@ GitHub requires users who contribute code to configure [two-factor authenticatio
 
 ## Verify your GitHub account
 
-Before continuing, use this checklist to confirm that your personal GitHub
-account is ready for STEM coursework. If an item is not complete, click its link
-to review or update the setting.
+Before continuing, use this checklist to confirm that your personal GitHub account is ready for STEM coursework. If an item is not complete, click its link to review or update the setting.
 
 - [ ] **Account:** I can [sign in to GitHub](https://github.com/login) using my personal GitHub account, not an account managed by my employer.
 
-- [ ] **Username:** My [GitHub username](https://github.com/settings/profile) is appropriate for school, work, and professional use.
+- [ ] **Username:** My [GitHub username](https://github.com/settings/profile) is appropriate for professional use.
 
 - [ ] **Email addresses:** My SNHU email address and at least one personal email address are listed and verified in [Email settings](https://github.com/settings/emails).
 
-- [ ] **Primary email:** My preferred [primary email address](https://github.com/settings/emails) is selected.
+- [ ] **Primary email:** My preferred [primary email address](https://github.com/settings/emails) is selected for .
 
 - [ ] **Email privacy:** I enabled **Keep my email addresses private** and **Block command line pushes that expose my email** in [Email settings](https://github.com/settings/emails).
 
@@ -121,42 +127,13 @@ to review or update the setting.
 > [!IMPORTANT]
 > Never share your GitHub password, authentication codes, passkeys, or recovery codes with anyone, including your instructor.
 
-You have completed the required GitHub setup steps. You may continue with the optional GitHub setup steps below now or return to course setup tasks. You may always revisit these steps if needed.
-
 ---
 
-## Customize your GitHub profile (optional)
+Congratulations! You have completed the required GitHub setup. You may continue with the following optional setup steps now or return to course setup tasks. See the [footer](_Footer) at the bottom on the page for navigation links back to your course wiki.
 
-The profile-customization step below can help you begin building a professional GitHub presence, but it is not required unless course activities specifically require it.
+You may always revisit these optional steps later.
 
-1. Go to [https://github.com/settings/profile](https://github.com/settings/profile).
-
-2. Sign in to GitHub, if prompted.
-
-3. **Optional**. Add or change profile information that you wish to share publicly. Remove any information you do not want to be public. For example, you can add or remove:
-   - An avatar image;
-   - A brief bio;
-   - Links to your social media;
-   - A [profile README](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) (advanced);
-   - Click the **Update profile** button to save your changes.
-
-   For an example user profile with custom README, see [Petey Penmen's profile](https://github.com/petey-penmen).
-
-4. Scroll down to **Contributions & activity**.
-
-   1. Consider leaving the **Make profile private and hide activity** checkbox unchecked. Checking this box only hides your activity and social information, such as your contribution graph, achievements, activity feed, organization memberships, and follower information. It does not make public repositories private or hide the profile information noted above. It can help to build a history of GitHub activity that employers look for.
-
-   2. Consider checking the **Include private contributions on my profile** checkbox. This lets your GitHub contribution graph reflect work you do in private repositories (e.g., course assignments) without revealing the repositories or their contents.
-
-   3. Click the **Update preferences** button to save your changes.
-
-5. Scroll down to **Profile settings**.
-
-   1. Check the **Show Achievements on my profile** checkbox, if desired. This lets your GitHub profile display badges for achievements you earn.
-
-   2. Click the **Update preferences** button to save your changes.
-
-6. If your preferred spoken language is not English, scroll down to **Trending settings** and update your **Preferred spoken language**, if desired, and **Save Trending settings**.
+---
 
 ## Apply for GitHub Education benefits (optional)
 
@@ -252,6 +229,39 @@ If requested:
 >
 > Neither SNHU nor your instructor can approve applications, change eligibility decisions, or provide technical support for GitHub Education benefits. For assistance, review [FAQ](https://github.com/orgs/community/discussions/111352) or  contact [GitHub Support](https://support.github.com/).
 
+## Customize your GitHub profile (optional)
+
+The profile-customization step below can help you begin building a professional GitHub presence, but it is not required unless course activities specifically require it.
+
+1. Go to [https://github.com/settings/profile](https://github.com/settings/profile).
+
+2. Sign in to GitHub, if prompted.
+
+3. **Optional**. Add or change profile information that you wish to share publicly. Remove any information you do not want to be public. For example, you can add or remove:
+   - An avatar image;
+   - A brief bio;
+   - Links to your social media;
+   - A [profile README](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) (advanced);
+   - Click the **Update profile** button to save your changes.
+
+   For an example user profile with custom README, see [Petey Penmen's profile](https://github.com/petey-penmen).
+
+4. Scroll down to **Contributions & activity**.
+
+   1. Consider leaving the **Make profile private and hide activity** checkbox unchecked. Checking this box only hides your activity and social information, such as your contribution graph, achievements, activity feed, organization memberships, and follower information. It does not make public repositories private or hide the profile information noted above. It can help to build a history of GitHub activity that employers look for.
+
+   2. Consider checking the **Include private contributions on my profile** checkbox. This lets your GitHub contribution graph reflect work you do in private repositories (e.g., course assignments) without revealing the repositories or their contents.
+
+   3. Click the **Update preferences** button to save your changes.
+
+5. Scroll down to **Profile settings**.
+
+   1. Check the **Show Achievements on my profile** checkbox, if desired. This lets your GitHub profile display badges for achievements you earn.
+
+   2. Click the **Update preferences** button to save your changes.
+
+6. If your preferred spoken language is not English, scroll down to **Trending settings** and update your **Preferred spoken language**, if desired, and **Save Trending settings**.
+
 ## Learn more about GitHub (optional)
 
 ### Learning Objectives
@@ -278,7 +288,7 @@ If requested:
 
 **Source**: [GitHub Foundations for Non-Developers](https://github.com/github-education-resources/teacher-toolbox/blob/main/Learning-Pathways/GitHub-Foundations-Non-Developers.md)
 
-## Selecting a Professional GitHub Username
+## Select a Professional GitHub Username
 
 Your **GitHub username** is your public identity on GitHub. Choose a username that you will be comfortable sharing professionally for many years.
 
