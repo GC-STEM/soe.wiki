@@ -1,21 +1,20 @@
 <!-- markdownlint-disable-file MD041 -->
 
-## STEM Atlas Wiki
+## STEM Computing Ecosystem
 
 - [Home](Home)
 
-### GitHub for STEM
+### GitHub
 
-- [About GitHub for STEM](GitHub-for-STEM#about-github-for-stem)
-- [Create a new account](GitHub-for-STEM#create-a-new-github-account)
-- [Select a professional username](GitHub-for-STEM#selecting-a-professional-github-username)
-- [Configure your account](GitHub-for-STEM#configure-your-github-account)
-- [Verify your account](GitHub-for-STEM#verify-your-github-account)
-- [Customize your profile](GitHub-for-STEM#customize-your-github-profile-optional)
-- [Apply for EDU benefits](GitHub-for-STEM#apply-for-github-education-benefits-optional)
-- [Learn GitHub](GitHub-for-STEM#learn-more-about-github-optional)
+- [Create a new account](GitHub-Setup#create-a-new-github-account)
+- [Configure your account](GitHub-Setup#configure-your-github-account)
+- [Verify your account](GitHub-Setup#verify-your-github-account)
+- [Apply for EDU benefits](GitHub-Setup#apply-for-github-education-benefits-optional)
+- [Customize your profile](GitHub-Setup#customize-your-github-profile-optional)
+- [Learn more about GitHub](GitHub-Setup#learn-more-about-github-optional)
+- [Select a professional username](GitHub-Setup#selecting-a-professional-github-username)
 
-### Standard Operating Environment
+### Computing Environment
 
 - [About the SOE](Standard-Operating-Environment)
 - [Setup on Windows](SOE-Setup-on-Windows)
