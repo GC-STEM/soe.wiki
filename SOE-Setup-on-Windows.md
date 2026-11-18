@@ -87,24 +87,6 @@ Some software required by the STEM Standard Operating Environment (SOE) and indi
 
 If administrator approval is unavailable, **alternative remote computing options may be available**. Check your [Brightspace](https://learn.snhu.edu) course for university-provided virtual desktops, such as Codio. The SOE and many CCEs may also be available through third-party cloud computing services, subject to availability and usage limits. [Learn more](Remote-Computing-Options.md).
 
-### Check for WinGet
-
-**WinGet** is the command-line interface (CLI) for the Windows Package Manager service. WinGet simplifies application management by allowing users to discover, install, upgrade, and configure software efficiently.
-
-1. **WinGet installed**. [What's this?](https://learn.microsoft.com/windows/package-manager/) [How to check?]() [How to fix?]()
-
-This step installs the **Microsoft App Installer** and the **Windows Package Manager**. The command , also called **WinGet**. , which downloads and installs applications through the `winget` command. Its **sources** are software catalogs. Updating them refreshes the package information used to find your STEM tools.
-
-1. Installs or updates App Installer and WinGet, if needed.
-2. Updates WinGet source catalog to ensure the latest package information is available.
-
-**Procedure**. Enter the following command in the terminal and press **Enter**.
-
-<!-- ci:command-test id=update-winget-sources fixture=empty-repos expect=repo -->
-```powershell
-$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"; if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Start-Process "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1"; Read-Host "In Microsoft Store, click Get button to install App Installer. When finished, return here and press Enter" | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }; if (Get-Command winget -ErrorAction SilentlyContinue) { winget --version; if ($LASTEXITCODE -eq 0) { winget source update --name winget } } else { Write-Warning "WinGet is unavailable. Verify that App Installer finished installing." }
-```
-
 ## Prepare for SOE
 
 This section provides instructions for preparing your Windows system for the STEM Standard Operating Environment (SOE). Follow the steps in order to ensure your system is ready for a smooth installation.
@@ -164,9 +146,43 @@ If this is your first time using a terminal, follow this guide in order. It walk
 
 **Expected Output**. You should see a PowerShell command prompt similar to `PS C:\Users\penmen>`. In this example, `penmen` is the Windows username. Your prompt may show your username. Once you have a prompt that starts with `PS`, you are ready to type or paste the commands from this guide. The prompt path is not critical; it simply shows the current working directory.
 
+### Check for WinGet
+
+If you know that WinGet is already installed on your system, you can skip this section and proceed to [**Update WinGet sources**](#update-winget-sources). Otherwise, follow the instructions below to check for its presence and install it if necessary.
+
+**WinGet** is the command-line interface (CLI) for the Windows Package Manager service. WinGet simplifies application management by allowing users to discover, install, upgrade, and configure software efficiently.
+
+**Procedure**. Type the following command at the prompt in the terminal and press **Enter**.
+
+<!-- ci:command-test id=check-winget-installed fixture=empty-repos expect=repo -->
+```shell
+winget --version
+```
+
+> [!TIP]
+> Manually type short commands. Doing so reinforces command syntax and helps you remember them. In addition, it is often faster to type them than to copy and paste.
+
+**Expected Output**. If WinGet is installed, you should see the version number displayed, for example `v1.5.10271`. If it is not installed, you will see an error indicating that the command is not recognized.
+
+**If WinGet is installed:** Skip to [**Update WinGet sources**](#update-winget-sources).
+
+**If WinGet is not installed:**
+
+This step installs the **Microsoft App Installer** and the **Windows Package Manager**. The command , also called **WinGet**, which downloads and installs applications through the `winget` command. Its **sources** are software catalogs. Updating them refreshes the package information used to find your STEM tools.
+
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
+
+<!-- ci:command-test id=install-winget fixture=empty-repos expect=repo -->
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"; if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Start-Process "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1"; Read-Host "In Microsoft Store, click Get button to install App Installer. When finished, return here and press Enter" | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }; if (Get-Command winget -ErrorAction SilentlyContinue) { winget --version; if ($LASTEXITCODE -eq 0) { winget source update --name winget } } else { Write-Warning "WinGet is unavailable. Verify that App Installer finished installing." }
+```
+
+> [!TIP]
+> Copy and paste long commands. This reduces the chance of errors and saves time compared to typing them manually. Many websites and documentation provide a copy button for copying command blocks. When provided, use them to ensure you copy the entire command block correctly.
+
 ### Update WinGet sources
 
-WinGet sources provide catalogs of available applications and fonts for installation or upgrade  through WinGet. The three default source names are `msstore`, `winget`,and `winget-font`. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/source).
+WinGet sources provide catalogs of available applications and fonts for installation or upgrade through WinGet. The three default source names are `msstore`, `winget`,and `winget-font`. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/source).
 
 **Procedure**. Type the command into the terminal and press **Enter** to run the command.
 
@@ -177,14 +193,11 @@ winget source update
 
 **Expected Output**. WinGet lists the sources it updates and shows completion messages, often ending in `Done`. Each source finishes without an error, and the PowerShell prompt returns. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/source).
 
-> [!TIP]
-> Manually type short commands. Doing so reinforces command syntax and helps you remember them. In addition, it is often faster to type them than to copy and paste.
-
-### Install Windows Terminal
+### Install or Update Windows Terminal
 
 **Windows Terminal** holds command-line sessions in tabs, much like a browser holds web pages in tabs. It lets you keep separate PowerShell sessions open for different projects. This step installs or updates Windows Terminal so it is available for later coursework. [Learn more](https://learn.microsoft.com/windows/terminal/).
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-windows-terminal fixture=empty-repos expect=repo -->
 ```shell
@@ -193,7 +206,7 @@ winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source
 
 **Expected Output**. WinGet identifies Windows Terminal and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
-### Install Git for Windows
+### Install or Update Git for Windows
 
 **Git for Windows** provides Git, Git Bash, and other supporting tools for Windows. [Learn more](https://gitforwindows.org/).
 
@@ -213,14 +226,11 @@ If a User Account Control (UAC) prompt appears, click **Yes** to allow the insta
 
 **Expected Output**. WinGet identifies Git and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
-> [!TIP]
-> Copy and paste long commands. This reduces the chance of errors and saves time compared to typing them manually. Many websites and documentation provide a copy button for copying command blocks. When provided, use them to ensure you copy the entire command block correctly.
-
-### Install GitHub CLI
+### Install or Update GitHub CLI
 
 **GitHub CLI** provides the `gh` command-line interface (CLI) for working with GitHub from your terminal. This CLI tool lets you manage repositories, report issues, and change settings on GitHub without leaving your terminal. [Learn more](https://cli.github.com/).
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-github-cli fixture=empty-repos expect=repo -->
 ```shell
@@ -229,13 +239,13 @@ winget install --id GitHub.cli -e --source winget --accept-source-agreements --a
 
 **Expected Output**. WinGet identifies GitHub CLI and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
-### Install PowerShell 7
+### Install or Update PowerShell 7
 
 **PowerShell** is a command-line shell and scripting language. A **script** is a saved set of commands that automates tasks, such as setting up a course repository. [Learn more](https://learn.microsoft.com/powershell/scripting/overview).
 
 Windows includes **Windows PowerShell 5.1** (`powershell.exe`), which runs only on Windows. **PowerShell 7+** (`pwsh.exe`) is the newer, cross-platform edition for Windows, macOS, and Linux. We install PowerShell 7 to provide a consistent environment for the STEM setup and automation scripts used in this course. On Windows, PowerShell 7+ installs alongside PowerShell 5.1. [Learn more](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows).
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-powershell fixture=empty-repos expect=repo -->
 ```shell
@@ -244,11 +254,11 @@ winget install --id Microsoft.PowerShell -e --source winget --accept-source-agre
 
 **Expected Output**. WinGet identifies PowerShell and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
-### Install Python Install Manager
+### Install or Update Python Install Manager
 
 **Python Install Manager** (PIM) installs and manages Python interpreters—the software that runs Python code. Its `pymanager` command lets you install, list, update, and remove Python versions. As you progress to more advanced courses or projects, you may need more than one Python version. PIM helps you manage those versions when the need arises. [Learn more](https://docs.python.org/3/using/windows.html#python-install-manager).
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-python-install-manager fixture=empty-repos expect=repo -->
 ```shell
@@ -257,11 +267,11 @@ winget install --id Python.PythonInstallManager -e --source winget --accept-sour
 
 **Expected Output**. WinGet identifies Python Install Manager and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
-### Install Visual Studio Code
+### Install or Update Visual Studio Code
 
 **Visual Studio Code** (VS Code) is the most popular extensible code editor. A code editor is an application for writing and editing code and related documents. Extensible means it can be enhanced with extensions to support additional languages, tools, and workflows, allowing you to complete all your development tasks in one place. [Learn more](https://code.visualstudio.com/docs/setup/windows).
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-visual-studio-code fixture=empty-repos expect=repo -->
 ```shell
@@ -276,7 +286,7 @@ When you type a command such as `git` or `pymanager`, PowerShell uses **PATH** t
 
 The installers updated Windows’ saved PATH, but your terminal may still be using an older copy. This step refreshes it and checks your installation progress before you continue. [Learn more](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables).
 
-**Procedure**. Copy the command block into PowerShell and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=refresh-session-path fixture=empty-repos expect=repo -->
 ```powershell
@@ -300,11 +310,11 @@ If a command is not recognized, repeat that tool’s installation step. Then run
 
 ---
 
-### Install Python Interpreter
+### Install or Update Python Interpreter
 
 The **Python interpreter** is the program that reads and runs Python code. You will use it for tasks such as calculations, data analysis, and automation. The command below uses Python Install Manager to install the SOE Python version. [Learn more](https://docs.python.org/3/using/windows.html#installing-runtimes).
 
-**Procedure**. Copy the command block into the terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-python-interpreter fixture=empty-repos expect=repo -->
 ```shell
@@ -313,11 +323,11 @@ pymanager exec -V:3.12 --version
 
 **Expected Output**. Look for a line beginning with `Python 3.12`, followed by a patch number. The patch number will vary; the important part is that the interpreter reports version **3.12**. The PowerShell prompt returns.
 
-### Install VS Code Extensions
+### Install or Update VS Code Extensions
 
 **Extensions** are add-ons that give VS Code extra features. The extensions below provide support for Python and PowerShell, check code and spelling, keep formatting consistent, create diagrams, and preview or export Markdown documents. These features help you write and review course assignments. [Learn more](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace).
 
-**Procedure**. Copy the command block into PowerShell and press **Enter**. Wait for all extensions to finish and the PowerShell prompt to return.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-vscode-extensions fixture=empty-repos expect=repo -->
 ```powershell
@@ -338,7 +348,7 @@ This section provides step-by-step instructions for configuring the STEM Standar
 
 ### Configure GitHub CLI
 
-**Procedure**. Copy the command block into the terminal and press **Enter**. Follow the on-screen instructions to complete the authentication process.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command. Follow the on-screen instructions to complete the authentication process.
 
 <!-- ci:command-test id=gh-auth-login fixture=empty-repos expect=repo -->
 ```shell
@@ -347,7 +357,7 @@ gh auth login --clipboard --hostname github.com --git-protocol https --web
 
 ### Configure Git
 
-**Procedure**. Copy the command block into a PowerShell terminal and press **Enter**.
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=git-config fixture=empty-repos expect=repo -->
 ```powershell
@@ -461,17 +471,3 @@ git config --global --get-regexp '^user\.(name|email)$'
 ### Terminal Basics
 
 ### Update SOE
-
-### Windows Info
-
-
-
--
-- MUST have access to administrative privileges
-- **Edition**:
-- **Mode**: MUST NOT be in S Mode. [What's this?](https://support.microsoft.com/windows/experience/platform-variants/windows-10-and-windows-11-in-s-mode-faq) [How to fix?](https://support.microsoft.com/windows/experience/platform-variants/switching-out-of-s-mode-in-windows)
-
-| **TBD** | **Minimum** | **Recommended** |
-| **Edition** | Any | Pro |
-| **Mode** | not S Mode | N/A |
-| **OS build** | 17763 | later |
