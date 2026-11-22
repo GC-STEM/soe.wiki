@@ -7,7 +7,7 @@ If you have installed the SOE on another computer or are comfortable installing 
 ## Table of Contents <!-- omit from toc -->
 
 1. [Meet system requirements](#meet-system-requirements)
-2. [Prepare for SOE](#prepare-for-soe)
+2. [Prepare your device](#prepare-your-device)
 3. [Install SOE](#install-soe)
 4. [Configure SOE](#configure-soe)
 5. [Verify SOE](#verify-soe)
@@ -15,104 +15,112 @@ If you have installed the SOE on another computer or are comfortable installing 
 
 ## Meet system requirements
 
-The STEM Standard Operating Environment (SOE) and most Course Computing Environments (CCEs) support modern Windows desktop releases, provided the device permits installation of the required software. Devices running **Windows in S mode** or managed by an organization may have restrictions that prevent installation.
+The STEM Standard Operating Environment (SOE) and most individual Course Computing Environments (CCEs) support modern Windows desktop releases, provided the device permits installation of the required software. Normally, this means:
 
-If you know your device meets the minimum system requirements, you can skip this step and proceed to [Prepare for SOE](#prepare-for-soe). Otherwise, review the table below to ensure your device is compatible with the STEM Standard Operating Environment (SOE).
+- [ ] Windows is **NOT** running in S mode.
+- [ ] You or someone else can approve software installations with administrator credentials while you remain signed in to the Windows account you will use for coursework.
+- [ ] Your Windows version and OS build meet or exceed the values listed below.
+
+| **Release** | **Version** | **OS build** |
+| --- | --- | --- |
+| **Windows 10** | 2004 or later | 19041 or later |
+| **Windows 11** | 21H2 or later | 22000 or later |
+
+If you know these requirements are met, proceed to [Prepare your device](#prepare-your-device). Otherwise, follow the steps below to check your device.
 
 ### Check Windows info
 
 **Procedure**:
 
-1. Press **Windows** (⊞) + **R** to open the **Run** dialog.
-2. Type `ms-settings:about` and press **Enter**.
-3. Scroll down to **Windows info** and compare against the table below.
+1. Press **Windows** + **R** to open the **Run** dialog.
+2. Enter `ms-settings:about` and press **Enter**.
+3. Scroll down to **Windows info** to find your Windows version and OS build..
 
-| ✔ | **Field** | **Minimum** | **Recommended** |
-| -- | --- | --- | --- |
-| ☐ | **Product** | Windows 10 | Windows 11 |
-| ☐ | **Edition** | Any not in S mode | Pro |
-| ☐ | **Version** | 2004 | Latest available |
-| ☐ | **OS build** | 19041 | Latest available |
-
-| ✔ | **Field** | **Windows 10 (min)** | **Windows 11 (min)** | **Recommended** |
-| -- | --- | --- | --- |
-| ☐ | **Edition** | Windows 10 Home | Windows 11 Home | Windows 11 Pro |
-| ☐ | **Version** | 2004 | 21H2 | Latest supported |
-| ☐ | **OS build** | 19041 | 22000 | Latest available |
+Compare your Windows version and OS build against the minimum requirements listed above. If your device does not meet them, you must **Update Windows** during the next **Prepare your device** section before installing the SOE.
 
 > [!WARNING]
-> Older Windows versions may still run the SOE or CCE even after reaching their End of updates date. However, versions that no longer receive security updates may expose your device and personal information to security risks.
+> Older Windows versions may still run the SOE or CCE even after reaching end of updates. However, versions that no longer receive security updates may expose your device and personal information to security risks.
 >
-> We strongly recommend using a Windows version that is still receiving updates. Check Microsoft's [Supported versions of Windows client](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client) under **General Availability Channel** column to determine whether your Windows version is still supported.
+> We strongly recommend using a Windows version that is still receiving updates. Check Microsoft's [Supported versions of Windows client](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client) under **General Availability Channel** column to determine whether your Windows version is still supported or can be updated.
 
 ### Check for Windows S Mode
 
-If you know that your device is **NOT** running in Windows S mode, you can skip this section.
-
-**Windows S mode** is a streamlined version of Windows that is designed for security and performance, but it restricts the installation of applications to those available in the Microsoft Store. Windows S mode is incompatible with the STEM Standard Operating Environment (SOE) and course computing environments (CCE). [Learn more](https://support.microsoft.com/en-us/windows/experience/platform-variants/windows-10-and-windows-11-in-s-mode-faq).
-
-1. Open [**Microsoft Store**: *S Mode Support*](ms-windows-store://pdp/?productid=BF712690PMLF&OCID=windowssmodesupportpage).
-2. If prompted in your browser, click the **Open Microsoft Store** button.
-3. Carefully read the information on the *S Mode Support* page.
-   - If it indicates that your device is **NOT running in S Mode**, skip this step.
-   - If it indicates that your device is **running in S Mode**, follow the instructions to **switch out of S mode**. Normally, this involves clicking a **Get** button and following the prompts to complete the process. [Learn more](https://support.microsoft.com/en-us/windows/experience/platform-variants/switching-out-of-s-mode-in-windows)
-4. Close the **Microsoft Store** window.
+**Windows S mode** is designed for security and performance but restricts software installations to applications available in the Microsoft Store. The SOE and CCEs require software from other sources and cannot be installed while Windows is in S mode. [Learn more](https://support.microsoft.com/en-us/windows/experience/platform-variants/windows-10-and-windows-11-in-s-mode-faq).
 
 > [!WARNING]
-> Switching out of Windows S mode is **permanent**. If you remain in S mode, you cannot install the software required for the STEM Standard Operating Environment (SOE) or individual Course Computing Environments (CCEs) on your Windows device.
+> Switching out of Windows S mode is **permanent**. If you choose to remain in S mode, you cannot install the SOE locally.
 >
-> **Alternative remote computing options may be available**. Check your [Brightspace](https://learn.snhu.edu) course for university-provided virtual desktops, such as Codio. The SOE and many CCEs may also be available through third-party cloud computing services, subject to availability and usage limits. [Learn more](Remote-Computing-Options.md).
+> **Alternative remote computing options may be available**. Check your [Brightspace](https://learn.snhu.edu) course for university-provided virtual devices, such as Codio. Third-party cloud computing services may also be available, subject to their usage limits. [Learn more](Remote-Computing-Options.md).
+
+**Procedure**:
+
+1. Open [**Microsoft Store**: *S Mode Support*](ms-windows-store://pdp/?productid=BF712690PMLF&OCID=windowssmodesupportpage).
+2. If prompted, click **Open Microsoft Store**.
+3. Carefully review your device's S mode status.
+   - **Not running in S mode**: No changes are needed.
+   - **Running in S mode**: Follow the instructions to switch out of S mode. This normally involves clicking **Get** and following the prompts. [Learn more](https://support.microsoft.com/en-us/windows/experience/platform-variants/switching-out-of-s-mode-in-windows).
+4. Close the **Microsoft Store**.
+
+**Expected outcome**:
+
+- Windows is not running in S mode.
+- Your device permits software installations from outside the Microsoft Store.
 
 ### Check for administrative privileges
 
-If you know you have administrator privileges on your Windows device, you can skip this section.
+Some software required by the SOE and CCEs requires administrator approval during installation. Follow these steps to check your Windows account type.
 
-Some software required by the STEM Standard Operating Environment (SOE) and individual Course Computing Environments (CCEs) requires administrator approval during installation.
+**Procedure**:
 
-1. Press **Windows + S**, type **Control Panel**, and open it.
-2. Navigate to **User Accounts > User Accounts**.
+1. Press **Windows** + **R** to open **Run** dialog.
+2. Enter `control.exe /name Microsoft.UserAccounts` and press **Enter**.
 3. Check your account type:
    - **Administrator:** You can approve software installations yourself.
    - **Standard User:** You may need assistance from someone with administrator privileges.
 
 **If you have a standard user account:**
 
-1. Ask the device's administrator (such as a parent or partner) to assist with the SOE installation.
-2. Remain signed in to your own Windows account.
-3. When Windows requests administrator credentials, have the administrator review the request and enter their credentials.
-4. Continue the installation using your own account.
+You do not need administrator approval now. Arrange for someone with an administrator account (such as a parent, partner, or employer) to assist when you reach the **Prepare your device** and **Install SOE** phases.
+
+During **Install SOE**:
+
+1. Remain signed in to the Windows account you will use for your coursework.
+2. When Windows requests administrator credentials, have the administrator review the request and enter their credentials.
+3. Continue the installation using your own account.
 
 > [!IMPORTANT]
 > Do not sign in to Windows using someone else's account to complete your SOE setup. Some software, settings, and files are specific to individual Windows accounts. The administrator should approve required system changes while your personal development tools and course files remain associated with your account.
 
 If administrator approval is unavailable, **alternative remote computing options may be available**. Check your [Brightspace](https://learn.snhu.edu) course for university-provided virtual desktops, such as Codio. The SOE and many CCEs may also be available through third-party cloud computing services, subject to availability and usage limits. [Learn more](Remote-Computing-Options.md).
 
-## Prepare for SOE
+## Prepare your device
 
-This section provides instructions for preparing your Windows system for the STEM Standard Operating Environment (SOE). Follow the steps in order to ensure your system is ready for a smooth installation.
+This section provides instructions for preparing your Windows system for the STEM Standard Operating Environment (SOE). Follow the steps to ensure your system is ready for a smooth installation.
 
 ### Update Windows
 
 We recommend updating Windows before installing the STEM Standard Operating Environment (SOE) or your Course Computing Environment (CCE). Windows updates can improve security, compatibility, and reliability.
 
 1. Save your work, connect to the internet, and plug in your device if it is a laptop.
-2. Press **Windows + R** to open Run.
+2. Press **Windows** + **R** to open the **Run** dialog.
 3. Type `ms-settings:windowsupdate` and press **Enter**.
 4. Select **Check for updates**.
 5. If updates are available, select **Download & install** (if prompted).
 6. Restart your device if prompted. Repeat steps 4–6 until no additional updates are available.
 
-You can check your Windows version by opening Run again, entering `ms-settings:about`, and locating **Windows specifications**.
+If your Windows version did not previously meet the SOE minimum requirements, [**Check Windows info**](#check-windows-info) again to confirm it now does.
 
 > [!NOTE]
-> Updating to a newer Windows release is recommended but not required to attempt SOE installation. If your device cannot install a newer release, you may continue with the SOE installation, provided it meets the minimum requirements.
+> If Windows Update does not offer a newer Windows release, check for available upgrades using Microsoft's [Windows 10 Update Assistant](https://www.microsoft.com/software-download/windows10) or [Windows 11 Installation Assistant](https://www.microsoft.com/software-download/windows11).
+>
+> Upgrading is required if your Windows version does not meet the SOE minimum requirements. Otherwise, upgrading to a newer, supported Windows version is recommended for security and reliability.
 
 ### Create a restore point
 
 We recommend creating a Windows restore point before installing the STEM Standard Operating Environment (SOE). A restore point lets you undo certain system changes if something goes wrong during installation.
 
-1. Press **Windows + R** to open Run.
-2. Type `systempropertiesprotection.exe` and press **Enter**.
+1. Press **Windows** + **R** to open **Run** dialog.
+2. Enter `systempropertiesprotection.exe` and press **Enter**.
 3. Under **Protection Settings**, select your Windows drive (usually **C:**).
 4. Check its **Protection** status:
    - **On:** Continue to step 5.
@@ -130,7 +138,7 @@ We recommend creating a Windows restore point before installing the STEM Standar
 
 ## Install SOE
 
-This section provides step-by-step instructions for installing or updating the STEM Standard Operating Environment (SOE) using a terminal and Windows PowerShell on a system [prepared for the SOE](#prepare-for-soe).
+This section provides step-by-step instructions for installing or updating the STEM Standard Operating Environment (SOE) using a terminal and Windows PowerShell on a system [prepared for the SOE](#prepare-your-device).
 
 ### Open a Terminal
 
@@ -140,58 +148,28 @@ If this is your first time using a terminal, follow this guide in order. It walk
 
 **Procedure**.
 
-1. Open the **Power User menu** by pressing **Windows key (⊞) + X** or right-clicking **Start (⊞)**.
+1. Open the **Power User menu** by pressing **Windows** + **X** or right-clicking **Start (⊞)**.
 2. Select **Terminal** or **PowerShell**, depending on which is available on your system.
-3. Check the **command prompt**, the line where you enter commands. If it does not start with `PS`, type `powershell` and press **Enter**.
+3. Check the **command prompt**, the line where you enter commands. If it does not start with `PS`, type `powershell` and press **Enter**. If that command is not recognized, type `pwsh` and press **Enter** instead.
 
 **Expected Output**. You should see a PowerShell command prompt similar to `PS C:\Users\penmen>`. In this example, `penmen` is the Windows username. Your prompt may show your username. Once you have a prompt that starts with `PS`, you are ready to type or paste the commands from this guide. The prompt path is not critical; it simply shows the current working directory.
-
-### Check for WinGet
-
-If you know that WinGet is already installed on your system, you can skip this section and proceed to [**Update WinGet sources**](#update-winget-sources). Otherwise, follow the instructions below to check for its presence and install it if necessary.
-
-**WinGet** is the command-line interface (CLI) for the Windows Package Manager service. WinGet simplifies application management by allowing users to discover, install, upgrade, and configure software efficiently.
-
-**Procedure**. Type the following command at the prompt in the terminal and press **Enter**.
-
-<!-- ci:command-test id=check-winget-installed fixture=empty-repos expect=repo -->
-```shell
-winget --version
-```
 
 > [!TIP]
 > Manually type short commands. Doing so reinforces command syntax and helps you remember them. In addition, it is often faster to type them than to copy and paste.
 
-**Expected Output**. If WinGet is installed, you should see the version number displayed, for example `v1.5.10271`. If it is not installed, you will see an error indicating that the command is not recognized.
+### Install or Update WinGet
 
-**If WinGet is installed:** Skip to [**Update WinGet sources**](#update-winget-sources).
-
-**If WinGet is not installed:**
-
-This step installs the **Microsoft App Installer** and the **Windows Package Manager**. The command , also called **WinGet**, which downloads and installs applications through the `winget` command. Its **sources** are software catalogs. Updating them refreshes the package information used to find your STEM tools.
+WinGet is the command-line interface (CLI) for the Windows Package Manager service. It allows you to discover, install, upgrade, and configure software efficiently from the terminal. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/).
 
 **Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-winget fixture=empty-repos expect=repo -->
-```powershell
-$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"; if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Start-Process "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1"; Read-Host "In Microsoft Store, click Get button to install App Installer. When finished, return here and press Enter" | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }; if (Get-Command winget -ErrorAction SilentlyContinue) { winget --version; if ($LASTEXITCODE -eq 0) { winget source update --name winget } } else { Write-Warning "WinGet is unavailable. Verify that App Installer finished installing." }
+```shell
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"; if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Start-Process 'ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1'; Read-Host 'Install App Installer in Microsoft Store, then press Enter' | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }; if (Get-Command winget -ErrorAction SilentlyContinue) { winget source update --name winget; winget upgrade --id Microsoft.AppInstaller -e --source winget --accept-source-agreements --accept-package-agreements; winget --version } else { Write-Warning 'WinGet is unavailable. Verify that App Installer finished installing.' }
 ```
 
 > [!TIP]
 > Copy and paste long commands. This reduces the chance of errors and saves time compared to typing them manually. Many websites and documentation provide a copy button for copying command blocks. When provided, use them to ensure you copy the entire command block correctly.
-
-### Update WinGet sources
-
-WinGet sources provide catalogs of available applications and fonts for installation or upgrade through WinGet. The three default source names are `msstore`, `winget`,and `winget-font`. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/source).
-
-**Procedure**. Type the command into the terminal and press **Enter** to run the command.
-
-<!-- ci:command-test id=update-winget-sources fixture=empty-repos expect=repo -->
-```shell
-winget source update
-```
-
-**Expected Output**. WinGet lists the sources it updates and shows completion messages, often ending in `Done`. Each source finishes without an error, and the PowerShell prompt returns. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/source).
 
 ### Install or Update Windows Terminal
 
@@ -217,9 +195,8 @@ winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source
 **Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
 <!-- ci:command-test id=install-git fixture=empty-repos expect=repo -->
-```powershell
+```shell
 winget install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements
-if ((($gitUserPath = [Environment]::GetEnvironmentVariable('Path', 'User')) -split ';') -notcontains 'C:\Program Files\Git') { [Environment]::SetEnvironmentVariable('Path', ($gitUserPath + ';C:\Program Files\Git').Trim(';'), 'User') }
 ```
 
 If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
@@ -243,7 +220,7 @@ winget install --id GitHub.cli -e --source winget --accept-source-agreements --a
 
 **PowerShell** is a command-line shell and scripting language. A **script** is a saved set of commands that automates tasks, such as setting up a course repository. [Learn more](https://learn.microsoft.com/powershell/scripting/overview).
 
-Windows includes **Windows PowerShell 5.1** (`powershell.exe`), which runs only on Windows. **PowerShell 7+** (`pwsh.exe`) is the newer, cross-platform edition for Windows, macOS, and Linux. We install PowerShell 7 to provide a consistent environment for the STEM setup and automation scripts used in this course. On Windows, PowerShell 7+ installs alongside PowerShell 5.1. [Learn more](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows).
+Older Windows releases include **Windows PowerShell 5.1** (`powershell.exe`). **PowerShell 7+** (`pwsh.exe`) is the newer, cross-platform version for Windows, macOS, and Linux. We install or update PowerShell 7 to provide a consistent shell for STEM setup and automation scripts. Depending on your Windows version, PowerShell 7 may already be installed. [Learn more](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows).
 
 **Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
@@ -290,7 +267,7 @@ The installers updated Windows’ saved PATH, but your terminal may still be usi
 
 <!-- ci:command-test id=refresh-session-path fixture=empty-repos expect=repo -->
 ```powershell
-$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User'); Get-Command git, git-bash, gh, pwsh, pymanager, code
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User'); $git = Get-Command git.exe -ErrorAction Stop; $gitRoot = Split-Path (Split-Path $git.Source -Parent) -Parent; if (-not (Test-Path (Join-Path $gitRoot 'git-bash.exe'))) { throw 'Git Bash not found.' }; $userPath = [string][Environment]::GetEnvironmentVariable('Path','User'); if (($userPath -split ';') -notcontains $gitRoot) { [Environment]::SetEnvironmentVariable('Path', ($userPath.TrimEnd(';') + ';' + $gitRoot).Trim(';'), 'User') }; $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User'); Get-Command git, git-bash, gh, pwsh, pymanager, code
 ```
 
 **Expected Output**. PowerShell displays a table listing all six commands without errors, as in the example below. The example uses `penmen` as the Windows username. Your output will show current version numbers or `0.0.0.0`. In addition, your source paths may vary. Your output will also show your own username instead of `penmen`. This is normal and expected. The key indicator of success is that all six commands appear without errors.
@@ -444,28 +421,35 @@ yzane.markdown-pdf
 
 ### Quick Setup
 
-This section provides a single command block for setting up the STEM Standard Operating Environment (SOE) using a terminal and Windows PowerShell on a system [prepared for the SOE](#prepare-for-soe).
+This section provides a single command block for setting up the STEM Standard Operating Environment (SOE) using a terminal and PowerShell on a system [prepared for the SOE](#prepare-your-device).
 
 **Procedure**. Copy the command block into the terminal and press **Enter** to run the commands. Follow any prompts that appear during the installation process.
 
 ```powershell
-winget source update
-winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source-agreements --accept-package-agreements
-winget install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements
-winget install --id GitHub.cli -e --source winget --accept-source-agreements --accept-package-agreements
-winget install --id Microsoft.PowerShell -e --source winget --accept-source-agreements --accept-package-agreements
-winget install --id Python.PythonInstallManager -e --source winget --accept-source-agreements --accept-package-agreements
-winget install --id Microsoft.VisualStudioCode -e --source winget --accept-source-agreements --accept-package-agreements
-$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-pymanager install 3.12 --quiet
-git clone https://github.com/GC-STEM/SOE.git "$HOME/Repos/_shared/SOE"
-(Get-Content "$HOME/Repos/_shared/SOE/.vscode/extensions.json" -Raw | ConvertFrom-Json).recommendations | ForEach-Object { code --install-extension $_ }
-gh auth login --clipboard --hostname github.com --git-protocol https --web
-$user = gh api user | ConvertFrom-Json
-git config --global user.name $(if ($user.name) { $user.name } else { $user.login })
-git config --global user.email "$($user.id)+$($user.login)@users.noreply.github.com"
-gh auth setup-git
-git config --global --get-regexp '^user\.(name|email)$'
+& {
+    $ErrorActionPreference = 'Stop'
+    $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"
+    if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) { Start-Process 'ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1'; Read-Host 'Install App Installer in Microsoft Store, then press Enter' | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }
+    if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) { throw 'WinGet is unavailable. Complete the App Installer setup before continuing.' }
+    winget source update --name winget; if ($LASTEXITCODE -ne 0) { throw 'WinGet source update failed.' }
+    winget upgrade Microsoft.AppInstaller
+    foreach ($id in @('Microsoft.WindowsTerminal','Git.Git','GitHub.cli','Microsoft.PowerShell','Python.PythonInstallManager','Microsoft.VisualStudioCode')) { winget install --id $id -e --source winget --accept-source-agreements --accept-package-agreements; if ($LASTEXITCODE -ne 0) { throw "Installation failed: $id" } }
+    $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:LOCALAPPDATA\Python\bin;$env:ProgramFiles\Python\bin"
+    $gitRoot = Split-Path (Split-Path (Get-Command git.exe -ErrorAction Stop).Source -Parent) -Parent; if (-not (Test-Path (Join-Path $gitRoot 'git-bash.exe'))) { throw 'Git Bash not found.' }; $userPath = [string][Environment]::GetEnvironmentVariable('Path','User'); if (($userPath -split ';') -notcontains $gitRoot) { [Environment]::SetEnvironmentVariable('Path', ($userPath.TrimEnd(';') + ';' + $gitRoot).Trim(';'), 'User') }
+    $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:LOCALAPPDATA\Python\bin;$env:ProgramFiles\Python\bin"; Get-Command git, git-bash, gh, pwsh, pymanager, code -ErrorAction Stop | Out-Host
+    pymanager install 3.12 --quiet --yes; if ($LASTEXITCODE -ne 0) { throw 'Python 3.12 installation failed.' }
+    pymanager exec -V:3.12 --version; if ($LASTEXITCODE -ne 0) { throw 'Python 3.12 verification failed.' }
+    $repoParent = Join-Path $HOME 'Repos\_shared'; New-Item -ItemType Directory -Force -Path $repoParent | Out-Null; $soeRoot = Join-Path $repoParent 'SOE'
+    if (Test-Path $soeRoot) { git -C $soeRoot pull --ff-only } else { git clone https://github.com/GC-STEM/SOE.git $soeRoot }; if ($LASTEXITCODE -ne 0) { throw 'SOE repository download or update failed.' }
+    $soeNodeOptions = $env:NODE_OPTIONS; try { $env:NODE_OPTIONS = "$soeNodeOptions --disable-warning=DEP0169".Trim(); (Get-Content (Join-Path $soeRoot '.vscode\extensions.json') -Raw | ConvertFrom-Json).recommendations | ForEach-Object { code --install-extension $_ --force; if ($LASTEXITCODE -ne 0) { throw "VS Code extension installation failed: $_" } } } finally { $env:NODE_OPTIONS = $soeNodeOptions }
+    gh auth login --clipboard --hostname github.com --git-protocol https --web; if ($LASTEXITCODE -ne 0) { throw 'GitHub authentication failed.' }
+    $user = gh api user | ConvertFrom-Json; if ($LASTEXITCODE -ne 0 -or -not $user.login) { throw 'GitHub user information could not be retrieved.' }
+    git config --global user.name $(if ($user.name) { $user.name } else { $user.login })
+    git config --global user.email "$($user.id)+$($user.login)@users.noreply.github.com"
+    gh auth setup-git --hostname github.com; if ($LASTEXITCODE -ne 0) { throw 'GitHub Git authentication setup failed.' }
+    git config --global --get-regexp '^user\.(name|email)$'; if ($LASTEXITCODE -ne 0) { throw 'Git identity verification failed.' }
+    Write-Host 'SOE Quick Setup completed successfully.'
+}
 ```
 
 ### Terminal Basics
