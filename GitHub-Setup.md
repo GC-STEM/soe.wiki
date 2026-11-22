@@ -12,13 +12,13 @@ To set up your GitHub account for STEM coursework, start at the step that best d
 
 ## Table of Contents <!-- omit from toc -->
 
-- [Create a new GitHub account](#create-a-new-github-account)
-- [Configure your GitHub account](#configure-your-github-account)
-- [Verify your GitHub account](#verify-your-github-account)
-- [Apply for GitHub Education benefits (optional)](#apply-for-github-education-benefits-optional)
-- [Customize your GitHub profile (optional)](#customize-your-github-profile-optional)
-- [Learn more about GitHub (optional)](#learn-more-about-github-optional)
-- [Select a Professional GitHub Username](#select-a-professional-github-username)
+1. [Create a new GitHub account](#create-a-new-github-account)
+2. [Configure your GitHub account](#configure-your-github-account)
+3. [Verify your GitHub account](#verify-your-github-account)
+4. [Apply for GitHub Education benefits (optional)](#apply-for-github-education-benefits-optional)
+5. [Customize your GitHub profile (optional)](#customize-your-github-profile-optional)
+6. [Learn more about GitHub (optional)](#learn-more-about-github-optional)
+7. [Select a Professional GitHub Username](#select-a-professional-github-username)
 
 ## Create a new GitHub account
 
@@ -33,7 +33,7 @@ Otherwise, follow the instructions below.
    - **Continue with Apple** (recommended for macOS users without a Gmail account)
    - **Manually enter** the requested information. Use a personal email address and a strong, unique password.
 
-3. Enter a professional username that you are comfortable sharing publicly. Click [Selecting a Professional GitHub Username](#selecting-a-professional-github-username) for additional guidance. Note your GitHub username, you may need it later.
+3. Enter a professional username that you are comfortable sharing publicly. Click [Select a Professional GitHub Username](#select-a-professional-github-username) for additional guidance. Note your GitHub username, you may need it later.
 
 4. Review GitHub’s [*Terms of Service*](https://github.com/site/terms) and [*Privacy Statement*](https://github.com/site/privacy), if desired. An AI chatbot can help you understand these documents. Just provide it with the URLs.
 

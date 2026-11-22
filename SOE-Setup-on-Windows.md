@@ -4,15 +4,15 @@ This document provides step-by-step instructions for setting up the STEM Standar
 
 If you have installed the SOE on another computer or are comfortable installing applications from the command line, [Quick Setup](#quick-setup) provides an all-in-one setup option.
 
-## Setup Phases <!-- omit from toc -->
+## Table of Contents <!-- omit from toc -->
 
 1. [Meet system requirements](#meet-system-requirements)
 2. [Prepare your device](#prepare-your-device)
 3. [Install SOE](#install-soe)
 4. [Configure SOE](#configure-soe)
 5. [Verify SOE](#verify-soe)
-6. [Clone the SOE repository](#clone-the-soe-repository)
-7. [Continue with course setup tasks](#continue-with-course-setup-tasks)
+6. [Clone SOE repository](#clone-soe-repository)
+7. [Continue with course setup](#continue-with-course-setup)
 8. [Appendices](#appendices)
 
 ## Meet system requirements
@@ -432,19 +432,18 @@ streetsidesoftware.code-spell-checker
 yzane.markdown-pdf
 ```
 
-## Clone the SOE repository
+## Clone SOE repository
 
-To clone the SOE repository, use the following command in your terminal:
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Paste it into your terminal and press **Enter** to run it. Follow any prompts that appear.
 
 ```shell
-# Star the repository
-# Clone the repository to "$HOME/Repos/_shared/
-git clone https://github.com/your-organization/soe-repository.git
+gh api --method PUT user/starred/GC-STEM/soe
+git clone https://github.com/GC-STEM/soe.git "$HOME/Repos/_shared/soe"
 ```
 
-## Continue with course setup tasks
+## Continue with course setup
 
-Congratulations on completing the step-by-step setup of the STEM Standard Operating Environment (SOE) on Windows. If you need to re-setup the SOE on the same machine or a different one, consider following [**Quick Setup**](#quick-setup) for faster setup.
+Congratulations on completing setup of the STEM Standard Operating Environment (SOE) on Windows. If you need to setup the SOE on a different machine or the same machine again, consider following [**Quick Setup**](#quick-setup) for a faster experience.
 
 The next step is to...
 
