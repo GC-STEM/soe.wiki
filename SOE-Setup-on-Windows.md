@@ -2,16 +2,17 @@
 
 This document provides step-by-step instructions for setting up the STEM Standard Operating Environment (SOE) on a Windows system.
 
-If you have installed the SOE on another computer or are comfortable installing applications from the command line, [Quick Setup](#quick-setup) provides an all-at-once setup option.
+If you have installed the SOE on another computer or are comfortable installing applications from the command line, [Quick Setup](#quick-setup) provides an all-in-one setup option.
 
-## Table of Contents <!-- omit from toc -->
+## Setup Phases <!-- omit from toc -->
 
 1. [Meet system requirements](#meet-system-requirements)
 2. [Prepare your device](#prepare-your-device)
 3. [Install SOE](#install-soe)
 4. [Configure SOE](#configure-soe)
 5. [Verify SOE](#verify-soe)
-6. [Appendices](#appendices)
+6. [Continue with course setup tasks](#continue-with-course-setup-tasks)
+7. [Appendices](#appendices)
 
 ## Meet system requirements
 
@@ -161,19 +162,28 @@ If this is your first time using a terminal, follow this guide in order. It walk
 
 WinGet is the command-line interface (CLI) for the Windows Package Manager service. It allows you to discover, install, upgrade, and configure software efficiently from the terminal. [Learn more](https://learn.microsoft.com/windows/package-manager/winget/).
 
-**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
+The command below uses PowerShell to check whether WinGet is available on your computer and install or update it as needed. It performs the following tasks:
+
+   1. Refreshes PowerShell's list of locations where Windows looks for commands.
+   2. If WinGet is missing, opens the **Microsoft Store** so you can install **App Installer**, which includes WinGet.
+   3. If WinGet is available, updates its software catalog and checks for an App Installer upgrade.
+   4. Displays the installed WinGet version to confirm that the command is available.
+
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Paste it into your **PowerShell** terminal and press **Enter** to run it. Follow any prompts that appear.
 
 <!-- ci:command-test id=install-winget fixture=empty-repos expect=repo -->
 ```shell
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"; if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Start-Process 'ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1'; Read-Host 'Install App Installer in Microsoft Store, then press Enter' | Out-Null; Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue }; if (Get-Command winget -ErrorAction SilentlyContinue) { winget source update --name winget; winget upgrade --id Microsoft.AppInstaller -e --source winget --accept-source-agreements --accept-package-agreements; winget --version } else { Write-Warning 'WinGet is unavailable. Verify that App Installer finished installing.' }
 ```
 
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
+
 > [!TIP]
 > Copy and paste long commands. This reduces the chance of errors and saves time compared to typing them manually. Many websites and documentation provide a copy button for copying command blocks. When provided, use them to ensure you copy the entire command block correctly.
 
 ### Install or Update Windows Terminal
 
-**Windows Terminal** holds command-line sessions in tabs, much like a browser holds web pages in tabs. It lets you keep separate PowerShell sessions open for different projects. This step installs or updates Windows Terminal so it is available for later coursework. [Learn more](https://learn.microsoft.com/windows/terminal/).
+**Windows Terminal** is a modern application for running command-line tools such as PowerShell and Git Bash. Although you are already using a terminal, it may be an older PowerShell window or another terminal application. Windows Terminal provides a consistent interface with tabs, allowing you to run different command-line tools and work on multiple projects in one window. This step ensures Windows Terminal is installed and up to date for later coursework. [Learn more](https://learn.microsoft.com/windows/terminal/).
 
 **Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
 
@@ -181,6 +191,8 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Env
 ```shell
 winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source-agreements --accept-package-agreements
 ```
+
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
 
 **Expected Output**. WinGet identifies Windows Terminal and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
@@ -214,6 +226,8 @@ If a User Account Control (UAC) prompt appears, click **Yes** to allow the insta
 winget install --id GitHub.cli -e --source winget --accept-source-agreements --accept-package-agreements
 ```
 
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
+
 **Expected Output**. WinGet identifies GitHub CLI and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
 ### Install or Update PowerShell 7
@@ -229,6 +243,8 @@ Older Windows releases include **Windows PowerShell 5.1** (`powershell.exe`). **
 winget install --id Microsoft.PowerShell -e --source winget --accept-source-agreements --accept-package-agreements
 ```
 
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
+
 **Expected Output**. WinGet identifies PowerShell and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
 ### Install or Update Python Install Manager
@@ -242,6 +258,8 @@ winget install --id Microsoft.PowerShell -e --source winget --accept-source-agre
 winget install --id Python.PythonInstallManager -e --source winget --accept-source-agreements --accept-package-agreements
 ```
 
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
+
 **Expected Output**. WinGet identifies Python Install Manager and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
 ### Install or Update Visual Studio Code
@@ -254,6 +272,8 @@ winget install --id Python.PythonInstallManager -e --source winget --accept-sour
 ```shell
 winget install --id Microsoft.VisualStudioCode -e --source winget --accept-source-agreements --accept-package-agreements
 ```
+
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
 
 **Expected Output**. WinGet identifies Visual Studio Code and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
 
@@ -312,12 +332,6 @@ pymanager exec -V:3.12 --version
 ```
 
 **Expected Output**. Each command names an extension and reports that it was successfully installed or is already installed. All commands should finish without an error.
-
-### Next Steps
-
-Congratulations on completing the step-by-step installation of the STEM Standard Operating Environment (SOE) on Windows. If you need to re-install the SOE on the same machine or a different one, consider following the [**Quick Setup**](#quick-setup) guide for faster installation.
-
-You have not completed the SOE setup process yet. The next setup phase is to [**Configure the SOE**](Configure) with your personal information.
 
 ## Configure SOE
 
@@ -417,11 +431,19 @@ streetsidesoftware.code-spell-checker
 yzane.markdown-pdf
 ```
 
+## Continue with course setup tasks
+
+Congratulations on completing the step-by-step setup of the STEM Standard Operating Environment (SOE) on Windows. If you need to re-setup the SOE on the same machine or a different one, consider following [**Quick Setup**](#quick-setup) for faster setup.
+
+The next step is to...
+
+To return to your course repository, click the course ID at the bottom of the page.
+
 ## Appendices
 
 ### Quick Setup
 
-This section provides a single command block for setting up the STEM Standard Operating Environment (SOE) using a terminal and PowerShell on a system [prepared for the SOE](#prepare-your-device).
+This section provides a single command block for setting up the STEM Standard Operating Environment (SOE). It assumes you know how to [**use a terminal**](#terminal-basics) and your system is [prepared for the SOE](#prepare-your-device). If running the command block fails, refer to the step-by-step setup instructions above.
 
 **Procedure**. Copy the command block into the terminal and press **Enter** to run the commands. Follow any prompts that appear during the installation process.
 
