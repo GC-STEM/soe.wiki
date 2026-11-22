@@ -14,7 +14,7 @@
 
 ### HashiCorp Vagrant
 
-Copy and run the following command block to a terminal window. For help using a terminal, see [**Terminal Basics**](https://github.com/GC-STEM/SOE/wiki/Terminal-Basics).
+Copy and run the following command block to a terminal window. For help using a terminal, see [**Terminal Basics**](https://github.com/GC-STEM/soe/wiki/Terminal-Basics).
 
 <!-- ci:command-test id=create-personal-repo fixture=existing-repo expect=repo -->
 ```powershell
@@ -24,7 +24,7 @@ vagrant --version
 
 ### Oracle VirtualBox
 
-Copy and run the following command block to a terminal window. For help using a terminal, see [**Terminal Basics**](https://github.com/GC-STEM/SOE/wiki/Terminal-Basics).
+Copy and run the following command block to a terminal window. For help using a terminal, see [**Terminal Basics**](https://github.com/GC-STEM/soe/wiki/Terminal-Basics).
 
 <!-- ci:command-test id=create-personal-repo fixture=existing-repo expect=repo -->
 ```powershell

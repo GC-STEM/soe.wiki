@@ -280,7 +280,7 @@ Proposed responsibilities:
 
 | Location | Responsibility |
 | --- | --- |
-| `GC-STEM/SOE` | Shared tools, manifests, provisioning scripts, and verification |
+| `GC-STEM/soe` | Shared tools, manifests, provisioning scripts, and verification |
 | `SOE/.config/soe_manifest.json` | Canonical SOE requirements |
 | `crs000/.config/cso_manifest.json` | Course-specific requirements |
 | `crs000/.devcontainer/` | Course container and development environment configuration |

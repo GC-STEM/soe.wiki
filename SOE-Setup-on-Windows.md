@@ -11,8 +11,9 @@ If you have installed the SOE on another computer or are comfortable installing 
 3. [Install SOE](#install-soe)
 4. [Configure SOE](#configure-soe)
 5. [Verify SOE](#verify-soe)
-6. [Continue with course setup tasks](#continue-with-course-setup-tasks)
-7. [Appendices](#appendices)
+6. [Clone the SOE repository](#clone-the-soe-repository)
+7. [Continue with course setup tasks](#continue-with-course-setup-tasks)
+8. [Appendices](#appendices)
 
 ## Meet system requirements
 
@@ -328,7 +329,7 @@ pymanager exec -V:3.12 --version
 
 <!-- ci:command-test id=install-vscode-extensions fixture=empty-repos expect=repo -->
 ```powershell
-& { $soeNodeOptions = $env:NODE_OPTIONS; try { $env:NODE_OPTIONS = "$soeNodeOptions --disable-warning=DEP0169".Trim(); (Invoke-RestMethod "https://raw.githubusercontent.com/GC-STEM/SOE/main/.vscode/extensions.json").recommendations | ForEach-Object { code --install-extension $_ --force } } finally { $env:NODE_OPTIONS = $soeNodeOptions } }
+& { $soeNodeOptions = $env:NODE_OPTIONS; try { $env:NODE_OPTIONS = "$soeNodeOptions --disable-warning=DEP0169".Trim(); (Invoke-RestMethod "https://raw.githubusercontent.com/GC-STEM/soe/main/.vscode/extensions.json").recommendations | ForEach-Object { code --install-extension $_ --force } } finally { $env:NODE_OPTIONS = $soeNodeOptions } }
 ```
 
 **Expected Output**. Each command names an extension and reports that it was successfully installed or is already installed. All commands should finish without an error.
@@ -431,6 +432,16 @@ streetsidesoftware.code-spell-checker
 yzane.markdown-pdf
 ```
 
+## Clone the SOE repository
+
+To clone the SOE repository, use the following command in your terminal:
+
+```shell
+# Star the repository
+# Clone the repository to "$HOME/Repos/_shared/
+git clone https://github.com/your-organization/soe-repository.git
+```
+
 ## Continue with course setup tasks
 
 Congratulations on completing the step-by-step setup of the STEM Standard Operating Environment (SOE) on Windows. If you need to re-setup the SOE on the same machine or a different one, consider following [**Quick Setup**](#quick-setup) for faster setup.
@@ -462,7 +473,7 @@ This section provides a single command block for setting up the STEM Standard Op
     pymanager install 3.12 --quiet --yes; if ($LASTEXITCODE -ne 0) { throw 'Python 3.12 installation failed.' }
     pymanager exec -V:3.12 --version; if ($LASTEXITCODE -ne 0) { throw 'Python 3.12 verification failed.' }
     $repoParent = Join-Path $HOME 'Repos\_shared'; New-Item -ItemType Directory -Force -Path $repoParent | Out-Null; $soeRoot = Join-Path $repoParent 'SOE'
-    if (Test-Path $soeRoot) { git -C $soeRoot pull --ff-only } else { git clone https://github.com/GC-STEM/SOE.git $soeRoot }; if ($LASTEXITCODE -ne 0) { throw 'SOE repository download or update failed.' }
+    if (Test-Path $soeRoot) { git -C $soeRoot pull --ff-only } else { git clone https://github.com/GC-STEM/soe.git $soeRoot }; if ($LASTEXITCODE -ne 0) { throw 'SOE repository download or update failed.' }
     $soeNodeOptions = $env:NODE_OPTIONS; try { $env:NODE_OPTIONS = "$soeNodeOptions --disable-warning=DEP0169".Trim(); (Get-Content (Join-Path $soeRoot '.vscode\extensions.json') -Raw | ConvertFrom-Json).recommendations | ForEach-Object { code --install-extension $_ --force; if ($LASTEXITCODE -ne 0) { throw "VS Code extension installation failed: $_" } } } finally { $env:NODE_OPTIONS = $soeNodeOptions }
     gh auth login --clipboard --hostname github.com --git-protocol https --web; if ($LASTEXITCODE -ne 0) { throw 'GitHub authentication failed.' }
     $user = gh api user | ConvertFrom-Json; if ($LASTEXITCODE -ne 0 -or -not $user.login) { throw 'GitHub user information could not be retrieved.' }

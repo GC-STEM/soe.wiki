@@ -1,10 +1,10 @@
 <!-- markdownlint-disable-file MD041 -->
 
-## STEM Computing Ecosystem
+## Standard Operating Environment
 
 - [Home](Home)
 
-### GitHub
+### GitHub Setup
 
 - [Create a new account](GitHub-Setup#create-a-new-github-account)
 - [Configure your account](GitHub-Setup#configure-your-github-account)
@@ -14,14 +14,12 @@
 - [Learn more about GitHub](GitHub-Setup#learn-more-about-github-optional)
 - [Select a professional username](GitHub-Setup#selecting-a-professional-github-username)
 
-### Computing Environment
+### SOE Setup
 
 - [About the SOE](Standard-Operating-Environment)
 - [Setup on Windows](SOE-Setup-on-Windows)
 - [Setup on macOS](SOE-Setup-on-macOS)
 - [Setup on Linux](SOE-Setup-on-Linux)
-
-### Automation Scripts
 
 ### Software Development
 

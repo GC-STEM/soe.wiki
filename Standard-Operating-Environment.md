@@ -34,9 +34,9 @@ Patch updates within the manifest-selected Ubuntu release and Python minor serie
 
 To install and configure the **Standard Operating Environment** (SOE) on your computer, select your operating system and follow the corresponding instructions.
 
-- [Windows](https://github.com/GC-STEM/SOE/wiki/SOE-Setup-on-Windows)
-- [macOS](https://github.com/GC-STEM/SOE/wiki/SOE-Setup-on-macOS)
-- [Linux](https://github.com/GC-STEM/SOE/wiki/SOE-Setup-on-Linux)
+- [Windows](https://github.com/GC-STEM/soe/wiki/soe-Setup-on-Windows)
+- [macOS](https://github.com/GC-STEM/soe/wiki/soe-Setup-on-macOS)
+- [Linux](https://github.com/GC-STEM/soe/wiki/soe-Setup-on-Linux)
 
 ### Dev Container
 
