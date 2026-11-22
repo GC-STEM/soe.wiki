@@ -4,7 +4,7 @@
 
 - [Home](Home)
 
-### GitHub Setup
+### GitHub
 
 - [Create a new account](GitHub-Setup#create-a-new-github-account)
 - [Configure your account](GitHub-Setup#configure-your-github-account)
@@ -20,6 +20,7 @@
 - [Setup on Windows](SOE-Setup-on-Windows)
 - [Setup on macOS](SOE-Setup-on-macOS)
 - [Setup on Linux](SOE-Setup-on-Linux)
+- [Remote Computing Options](Remote-Computing-Options)
 
 ### Software Development
 

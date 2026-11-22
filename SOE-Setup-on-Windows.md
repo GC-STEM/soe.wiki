@@ -308,6 +308,21 @@ If a command is not recognized, repeat that tool’s installation step. Then run
 
 ---
 
+### Install or Update GitHub Copilot CLI
+
+**GitHub Copilot CLI** is a command-line interface for GitHub Copilot that allows you to access AI-powered code suggestions directly from your terminal. [Learn more](https://github.com/GC-STEM/soe/wiki/GitHub-Copilot).
+
+**Procedure**. Click the copy icon (two squares overlapping) on the right side of the command block to copy the entire command to your clipboard. Then paste it into your terminal and press **Enter** to run the command.
+
+<!-- ci:command-test id=install-github-copilot fixture=empty-repos expect=repo -->
+```shell
+winget install --id GitHub.Copilot -e --source winget --accept-source-agreements --accept-package-agreements
+```
+
+If a User Account Control (UAC) prompt appears, click **Yes** to allow the installation to proceed. [Learn more](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/).
+
+**Expected Output**. WinGet identifies GitHub CLI and reports a successful installation, or says it is already installed with no available update. The PowerShell prompt returns.
+
 ### Install or Update Python Interpreter
 
 The **Python interpreter** is the program that reads and runs Python code. You will use it for tasks such as calculations, data analysis, and automation. The command below uses Python Install Manager to install the SOE Python version. [Learn more](https://docs.python.org/3/using/windows.html#installing-runtimes).

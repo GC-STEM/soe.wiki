@@ -15,7 +15,7 @@ To set up your GitHub account for STEM coursework, start at the step that best d
 1. [Create a new GitHub account](#create-a-new-github-account)
 2. [Configure your GitHub account](#configure-your-github-account)
 3. [Verify your GitHub account](#verify-your-github-account)
-4. [Apply for GitHub Education benefits (optional)](#apply-for-github-education-benefits-optional)
+4. [Apply for GitHub Education benefits (recommended)](#apply-for-github-education-benefits-recommended)
 5. [Customize your GitHub profile (optional)](#customize-your-github-profile-optional)
 6. [Learn more about GitHub (optional)](#learn-more-about-github-optional)
 7. [Select a Professional GitHub Username](#select-a-professional-github-username)
@@ -135,23 +135,21 @@ You may always revisit these optional steps later.
 
 ---
 
-## Apply for GitHub Education benefits (optional)
+## Apply for GitHub Education benefits (recommended)
 
-[**GitHub Education**](https://github.com/education) provides eligible students and faculty with free access to learning resources and professional development tools. Click on your role to learn more.
+[**GitHub Education**](https://github.com/education) provides eligible students and faculty with free access to learning resources and professional development tools. Two important benefits for STEM coursework are free access to GitHub Copilot and additional GitHub Codespaces core hours. Click on your role to learn more.
 
 - [Students](https://github.com/education/students)
 - [Faculty](https://github.com/education/teachers)
 
 > [!IMPORTANT]
-> **GitHub Education benefits are entirely optional.**
+> **GitHub Education benefits are recommended but entirely optional.**
 >
-> You do not need these benefits to complete your STEM coursework. Applications and benefits are managed directly by GitHub.
+> You do not need these benefits to complete your STEM coursework but they can provide useful tools and resources. Applications and benefits are managed directly by GitHub.
 >
 > SNHU cannot approve applications, change eligibility decisions, or provide technical support for GitHub Education benefits. For assistance, contact [GitHub Support](https://support.github.com/).
 >
 > GitHub Education benefits do not require you to purchase a GitHub subscription or add a payment method.
-
-One particularly useful benefit of GitHub Education is **60 additional GitHub Codespaces core hours per month**, increasing the free monthly allowance from 120 to 180 core hours. Codespaces lets you write and run code in a cloud-based development environment without installing software on your computer.
 
 ### Prepare to apply for benefits
 
@@ -159,7 +157,7 @@ SNHU students and teaching faculty may apply for GitHub for Education benefits. 
 
 #### Students
 
-Before applying for [GitHub Education for Students](https://github.com/education/students), obtain an **Enrollment Certificate** from SNHU. GitHub may request this document to verify your current enrollment.
+Before applying for [GitHub Education for Students](https://github.com/education/students), obtain an **Enrollment Certificate** from SNHU. GitHub may request this document to verify your current enrollment, particularly if you are first-term student or returning from a break.
 
 1. Sign in to [mySNHU](https://my.snhu.edu/my.policy)..
 
