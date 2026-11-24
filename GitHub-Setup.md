@@ -10,6 +10,8 @@ To set up your GitHub account for STEM coursework, start at the step that best d
 
 3. I already set up my personal GitHub account for STEM coursework. [**Verify your GitHub account**](#verify-your-github-account).
 
+4. I have not applied for GitHub Education benefits yet. [**Apply for benefits**](https://github.com/GC-STEM/soe/wiki/GitHub-Setup#apply-for-github-education-benefits-recommended).
+
 ## Table of Contents <!-- omit from toc -->
 
 1. [Create a new GitHub account](#create-a-new-github-account)
