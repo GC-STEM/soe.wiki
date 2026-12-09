@@ -36,7 +36,7 @@ If you know these requirements are met, proceed to [Prepare your device](#prepar
 
 1. Press **Windows** + **R** to open the **Run** dialog.
 2. Enter `ms-settings:about` and press **Enter**.
-3. Scroll down to **Windows info** to find your Windows version and OS build..
+3. Scroll down to **Windows info** to find your Windows version and OS build.
 
 Compare your Windows version and OS build against the minimum requirements listed above. If your device does not meet them, you must **Update Windows** during the next **Prepare your device** section before installing the SOE.
 
@@ -103,7 +103,7 @@ This section provides instructions for preparing your Windows system for the STE
 
 We recommend updating Windows before installing the STEM Standard Operating Environment (SOE) or your Course Computing Environment (CCE). Windows updates can improve security, compatibility, and reliability.
 
-1. Save your work, connect to the internet, and plug in your device if it is a laptop.
+1. Save your work, connect to the internet, and plug in your computer.
 2. Press **Windows** + **R** to open the **Run** dialog.
 3. Type `ms-settings:windowsupdate` and press **Enter**.
 4. Select **Check for updates**.
@@ -389,9 +389,10 @@ This section provides instructions for verifying the STEM Standard Operating Env
 <!-- ci:command-test id=verify-soe-windows fixture=empty-repos expect=repo -->
 ```shell
 winget --version
+pwsh --version
 git --version
 gh --version
-pwsh --version
+copilot --version
 pymanager exec -V:3.12 --version
 code --version
 code --list-extensions
@@ -468,11 +469,34 @@ To return to your course repository, click the course ID at the bottom of the pa
 
 ### Quick Setup
 
-This section provides a single command block for setting up the STEM Standard Operating Environment (SOE). It assumes you know how to [**use a terminal**](#terminal-basics) and your system is [prepared for the SOE](#prepare-your-device). If running the command block fails, refer to the step-by-step setup instructions above.
+This section provides a single command block for setting up the STEM Standard Operating Environment (SOE). It assumes your system [**meets the requirements**](#meet-system-requirements), is [**prepared for the SOE**](#prepare-your-device), and you know how to [**use a terminal**](#terminal-basics). If running the quick setup command block fails, follow the step-by-step setup instructions above.
 
-**Procedure**. Copy the command block into the terminal and press **Enter** to run the commands. Follow any prompts that appear during the installation process.
+**Procedure**. Open a terminal window. Copy the command block into the terminal and press **Enter** to run the commands. Follow any prompts that appear during the installation process.
+
+<!-- ci:command-test id=quick-setup-windows fixture=empty-repos expect=repo -->
+```powershell
+$progressPreference = 'silentlyContinue'
+Install-PackageProvider -Name NuGet -Force | Out-Null
+Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery | Out-Null
+Repair-WinGetPackageManager -AllUsers
+winget source update
+winget install --id Microsoft.WindowsTerminal -e --source winget --accept-source-agreements --accept-package-agreements
+winget install --id Microsoft.PowerShell -e --source winget --accept-source-agreements --accept-package-agreements
+winget install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements
+winget install --id GitHub.cli -e --source winget --accept-source-agreements --accept-package-agreements
+winget install --id GitHub.Copilot -e --source winget --accept-source-agreements --accept-package-agreements
+winget install --id Python.PythonInstallManager -e --source winget --accept-source-agreements --accept-package-agreements
+winget install --id Microsoft.VisualStudioCode -e --source winget --accept-source-agreements --accept-package-agreements
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+$git = Get-Command git.exe -ErrorAction Stop
+$gitRoot = Split-Path (Split-Path $git.Source -Parent) -Parent; if (-not (Test-Path (Join-Path $gitRoot 'git-bash.exe'))) { throw 'Git Bash not found.' }; $userPath = [string][Environment]::GetEnvironmentVariable('Path','User'); if (($userPath -split ';') -notcontains $gitRoot) { [Environment]::SetEnvironmentVariable('Path', ($userPath.TrimEnd(';') + ';' + $gitRoot).Trim(';'), 'User') }
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+pymanager exec -V:3.12 --version
+& { $soeNodeOptions = $env:NODE_OPTIONS; try { $env:NODE_OPTIONS = "$soeNodeOptions --disable-warning=DEP0169".Trim(); (Invoke-RestMethod "https://raw.githubusercontent.com/GC-STEM/soe/main/.vscode/extensions.json").recommendations | ForEach-Object { code --install-extension $_ --force } } finally { $env:NODE_OPTIONS = $soeNodeOptions } }
+```
 
 ```powershell
+
 & {
     $ErrorActionPreference = 'Stop'
     $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Microsoft\WindowsApps"
